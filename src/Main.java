@@ -29,21 +29,35 @@ public class Main {
 Для пользователей телефонов 2015 года выпуска и позже нужно вывести обычное предложение об установке приложения.
 Для года создания телефона используйте переменную clientDeviceYear, в которой необходимо указать 2015 год.
 Важно: вложенность больше двух этажей не допускается (условный оператор внутри условного оператора).*/
-        System.out.println("Задание 2");
+        System.out.println("Задание 2, вариант 1");
         int clientOS1 = 0;
-        int clientDeviceYear = 2012;
-        if (clientOS1 == 1) {
-            if (clientDeviceYear < 2015) {
-                System.out.println("Установите облегченную версию приложения для Android по ссылке:");
-            } else {
-                System.out.println("Установите версию приложения для Android по ссылке:");
-            }
-        } else if (clientOS1 == 0) {
-            if (clientDeviceYear < 2015) {
-                System.out.println("Установите облегченную версию приложения для iOS по ссылке:");
-            } else {
-                System.out.println("Установите версию приложения для iOS по ссылке:");
-            }
+        int clientDeviceYear = 2015;
+        if (clientOS1 == 1 && clientDeviceYear < 2015) {
+            System.out.println("Установите облегченную версию приложения для Android по ссылке:");
+        } else if (clientOS1 == 1 && clientDeviceYear >= 2015) {
+            System.out.println("Установите версию приложения для Android по ссылке:");
+        } else if (clientOS1 == 0 && clientDeviceYear < 2015) {
+            System.out.println("Установите облегченную версию приложения для iOS по ссылке:");
+        } else if (clientOS1 == 0 && clientDeviceYear >= 2015) {
+            System.out.println("Установите версию приложения для iOS по ссылке:");
+        } else {
+            System.out.println("Операционная система не поддерживается.");
+        }
+        System.out.println("Задание 2, вариант 2");
+        int clientOS2 = 1;
+        int clientDeviceYear1 = 2011;
+        boolean oldAndroid = clientOS2 == 1 && clientDeviceYear1 < 2015;
+        boolean newAndroid = clientOS2 == 1 && clientDeviceYear1 >= 2015;
+        boolean oldIOs = clientOS2 == 0 && clientDeviceYear1 < 2015;
+        boolean newIOS = clientOS2 == 0 && clientDeviceYear1 >= 2015;
+        if (oldAndroid) {
+            System.out.println("Установите облегченную версию приложения для Android по ссылке:");
+        } else if (newAndroid) {
+            System.out.println("Установите версию приложения для Android по ссылке:");
+        } else if (oldIOs) {
+            System.out.println("Установите облегченную версию приложения для iOS по ссылке:");
+        } else if (newIOS) {
+            System.out.println("Установите версию приложения для iOS по ссылке:");
         } else {
             System.out.println("Операционная система не поддерживается.");
         }
